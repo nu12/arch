@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-sanitize-string [--help] TEXT...\nConvert text to lowercase and replace spaces with underscores.\n'
+  exit 0
+fi
+
+echo "$@" | tr "A-Z" "a-z" | tr "  " " " | tr " " "_" 

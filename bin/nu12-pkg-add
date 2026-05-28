@@ -1,0 +1,10 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-pkg-add [--help] PACKAGE...\nInstall missing packages with pacman.\n'
+  exit 0
+fi
+
+if nu12-pkg-missing "$@"; then
+  sudo pacman -S --noconfirm --needed "$@" || exit 1
+fi

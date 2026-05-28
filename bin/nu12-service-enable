@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-service-enable [--help] SERVICE...\nEnable one or more system services with systemctl.\n'
+  exit 0
+fi
+
+sudo systemctl enable "$@"

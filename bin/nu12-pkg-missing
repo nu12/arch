@@ -1,0 +1,14 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-pkg-missing [--help] PACKAGE...\nExit successfully if any listed package is not installed.\n'
+  exit 0
+fi
+
+for pkg in "$@"; do
+  if ! pacman -Q "$pkg" &>/dev/null; then
+    exit 0
+  fi
+done
+
+exit 1

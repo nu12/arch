@@ -1,0 +1,12 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-mise-add [--help] TOOL...\nInstall missing mise tools globally.\n'
+  exit 0
+fi
+
+for pkg in "$@"; do
+  if nu12-mise-missing "$@"; then  
+    mise use -g $pkg
+  fi
+done

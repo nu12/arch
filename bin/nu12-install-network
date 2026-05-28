@@ -1,0 +1,9 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-install-network [--help]\nInstall network utils and enable its system service.\n'
+  exit 0
+fi
+
+nu12-pkg-add networkmanager
+nu12-service-enable NetworkManager.service

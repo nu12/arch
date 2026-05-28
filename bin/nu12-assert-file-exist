@@ -1,0 +1,12 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+    printf 'Usage: nu12-assert-file-exist [--help] PATH\nCheck whether PATH is a regular file.\n'
+    exit 0
+fi
+
+if [[  -f "$@" ]]; then
+    exit 0
+fi
+
+exit 1

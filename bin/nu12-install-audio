@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [[ "${1-}" == "--help" ]]; then
+  printf 'Usage: nu12-install-audio [--help]\nInstall firmware and audio packages.\n'
+  exit 0
+fi
+
+nu12-pkg-add sof-firmware pipewire pipewire-alsa pipewire-pulse wireplumber
